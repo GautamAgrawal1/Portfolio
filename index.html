@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gautam Agrawal — Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#080c14; --card:#0f1521; --border:rgba(255,255,255,0.07);
+      --fg:#e8eef8; --muted:#6b7a96; --cyan:#16c8ff;
+      --purple:#9b6bfa; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--fg); overflow-x:hidden; font-size:15px; }
+    body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:linear-gradient(rgba(22,200,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(22,200,255,0.03) 1px,transparent 1px);
+      background-size:44px 44px; }
+    .orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(80px); }
+    .orb1 { width:600px; height:600px; top:-150px; left:-100px; background:radial-gradient(circle,rgba(22,200,255,0.1) 0%,transparent 70%); }
+    .orb2 { width:500px; height:500px; bottom:10%; right:-100px; background:radial-gradient(circle,rgba(155,107,250,0.08) 0%,transparent 70%); }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1rem 2.5rem; display:flex; align-items:center; justify-content:space-between; transition:all 0.4s; }
+    nav.scrolled { background:rgba(8,12,20,0.88); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
+    .nav-logo { font-family:'JetBrains Mono',monospace; font-size:0.95rem; color:var(--fg); text-decoration:none; }
+    .nav-logo span { color:var(--cyan); }
+    .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-size:0.82rem; font-family:'JetBrains Mono',monospace; transition:color 0.2s; position:relative; }
+    .nav-links a .num { color:var(--cyan); margin-right:0.3rem; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:var(--cyan); transition:width 0.25s; }
+    .nav-links a:hover { color:var(--fg); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-resume { font-family:'JetBrains Mono',monospace !important; font-size:0.78rem !important; padding:0.45rem 1.1rem; border:1px solid rgba(22,200,255,0.45); color:var(--cyan) !important; border-radius:5px; transition:background 0.2s; }
+    .nav-resume:hover { background:rgba(22,200,255,0.1); }
+    .nav-resume::after { display:none !important; }
+    .nav-hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--fg); font-size:1.3rem; }
+
+    /* LAYOUT */
+    section { position:relative; z-index:1; }
+    .container { max-width:1100px; margin:0 auto; padding:0 2rem; }
+    .section-wrap { padding:7rem 0; }
+    .section-title { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700; display:flex; align-items:center; gap:1rem; margin-bottom:3.5rem; }
+    .section-title .num { font-family:'JetBrains Mono',monospace; font-size:1rem; color:var(--cyan); font-weight:400; }
+    .section-title::after { content:''; flex:1; height:1px; background:var(--border); margin-left:1rem; }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; align-items:center; padding:7rem 2rem 4rem; }
+    .hero-inner { max-width:1100px; margin:0 auto; width:100%; }
+    .hero-badge { display:inline-flex; align-items:center; gap:0.6rem; padding:0.4rem 1rem; border-radius:99px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--cyan); border:1px solid rgba(22,200,255,0.3); background:rgba(22,200,255,0.06); margin-bottom:2rem; animation:fadeUp 0.5s 0.1s ease both; }
+    .hero-badge .dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); animation:pulse 2s infinite; }
+    .hero-name { font-family:'Syne',sans-serif; font-size:clamp(3.5rem,10vw,7rem); font-weight:800; line-height:0.95; letter-spacing:-0.03em; margin-bottom:1rem; animation:fadeUp 0.6s 0.2s ease both; }
+    .hero-name .cyan { color:var(--cyan); text-shadow:0 0 40px rgba(22,200,255,0.55),0 0 80px rgba(22,200,255,0.2); }
+    .hero-sub { font-family:'JetBrains Mono',monospace; font-size:clamp(0.8rem,1.5vw,1rem); color:var(--muted); margin-bottom:1.5rem; animation:fadeUp 0.6s 0.3s ease both; }
+    .hero-sub .prompt { color:var(--cyan); margin-right:0.4rem; }
+    .hero-desc { font-size:1.05rem; color:var(--muted); max-width:580px; line-height:1.8; font-weight:300; margin-bottom:2.8rem; animation:fadeUp 0.6s 0.4s ease both; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.6s 0.5s ease both; }
+    .btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.75rem 1.8rem; border-radius:7px; font-size:0.9rem; font-weight:500; text-decoration:none; cursor:pointer; transition:all 0.22s; border:none; font-family:'Outfit',sans-serif; }
+    .btn-cyan { background:var(--cyan); color:var(--bg); font-weight:600; }
+    .btn-cyan:hover { background:#3dd5ff; transform:translateY(-2px); box-shadow:0 8px 30px rgba(22,200,255,0.3); }
+    .btn-ghost { background:transparent; color:var(--fg); border:1px solid var(--border); }
+    .btn-ghost:hover { border-color:rgba(255,255,255,0.2); background:rgba(255,255,255,0.04); }
+    .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); animation:bounce 2s infinite; color:var(--muted); font-size:1.4rem; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .about-text p { color:var(--muted); line-height:1.85; margin-bottom:1.1rem; font-weight:300; }
+    .about-text p strong { color:var(--cyan); font-weight:500; }
+    .terminal { background:rgba(8,12,20,0.9); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 0 40px rgba(22,200,255,0.07); }
+    .terminal-bar { background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); padding:0.75rem 1rem; display:flex; align-items:center; gap:0.5rem; }
+    .dot-r { width:11px; height:11px; border-radius:50%; background:#ff5f56; }
+    .dot-y { width:11px; height:11px; border-radius:50%; background:#ffbd2e; }
+    .dot-g { width:11px; height:11px; border-radius:50%; background:#27c93f; }
+    .terminal-title { margin-left:0.7rem; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted); display:flex; gap:0.5rem; }
+    .terminal-title .path { color:var(--cyan); }
+    .terminal-body { padding:1.4rem 1.6rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; line-height:1.8; }
+    .t-prompt { color:var(--cyan); }
+    .t-key { color:var(--cyan); }
+    .t-val { color:#86efac; }
+    .t-num { color:var(--amber); }
+    .t-cursor { display:inline-block; width:8px; height:14px; background:var(--cyan); vertical-align:middle; animation:blink 1s step-end infinite; }
+
+    /* SKILLS */
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .skill-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s; }
+    .skill-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+    .skill-card-head { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; }
+    .skill-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .skill-cat { font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:0.45rem; }
+    .stag { font-family:'JetBrains Mono',monospace; font-size:0.72rem; padding:0.25rem 0.65rem; border-radius:4px; border:1px solid transparent; }
+
+    /* PROJECTS */
+    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+    .project-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.8rem; display:flex; flex-direction:column; position:relative; overflow:hidden; transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s; }
+    .project-card:hover { transform:translateY(-5px); }
+    .project-period { font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--muted); margin-bottom:0.5rem; }
+    .project-title { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:0.3rem; }
+    .project-subtitle { font-size:0.8rem; font-weight:500; margin-bottom:1rem; }
+    .project-links { display:flex; gap:0.5rem; margin-left:auto; }
+    .project-link { padding:0.35rem 0.6rem; border-radius:6px; color:var(--muted); text-decoration:none; font-size:0.8rem; border:1px solid var(--border); transition:color 0.2s,border-color 0.2s; }
+    .project-link:hover { color:var(--fg); border-color:rgba(255,255,255,0.2); }
+    .project-desc { font-size:0.86rem; color:var(--muted); line-height:1.7; flex:1; margin-bottom:1.2rem; }
+    .project-stack { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .ptag { font-family:'JetBrains Mono',monospace; font-size:0.68rem; padding:0.22rem 0.55rem; border-radius:4px; border:1px solid transparent; }
+    .project-header { display:flex; align-items:flex-start; gap:0.5rem; }
+
+    /* ACHIEVEMENTS */
+    .ach-grid-outer { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+    .ach-col-title { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:700; display:flex; align-items:center; gap:0.8rem; margin-bottom:1.8rem; }
+    .ach-col-title .num { font-family:'JetBrains Mono',monospace; font-size:0.9rem; font-weight:400; color:var(--cyan); }
+    .ach-item { display:flex; gap:1rem; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.3rem; margin-bottom:1rem; transition:border-color 0.25s,transform 0.25s; }
+    .ach-item:hover { transform:translateX(4px); }
+    .ach-ic { width:38px; height:38px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+    .ach-title { font-size:0.88rem; font-weight:600; margin-bottom:0.3rem; }
+    .ach-text { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+    .cert-item { display:flex; align-items:center; gap:1rem; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.3rem; margin-bottom:1rem; transition:border-color 0.25s,transform 0.25s; }
+    .cert-item:hover { transform:translateX(4px); }
+    .cert-ic { width:38px; height:38px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .cert-info { flex:1; }
+    .cert-title { font-size:0.85rem; font-weight:600; line-height:1.4; }
+    .cert-issuer { font-family:'JetBrains Mono',monospace; font-size:0.7rem; margin-top:0.25rem; }
+    .cert-date { font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--muted); }
+
+    /* EDUCATION */
+    .edu-timeline { position:relative; padding-left:2.5rem; }
+    .edu-timeline::before { content:''; position:absolute; left:11px; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--cyan),rgba(22,200,255,0.1)); }
+    .edu-item { position:relative; margin-bottom:2.2rem; }
+    .edu-item::before { content:''; position:absolute; left:-2.05rem; top:6px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--cyan); }
+    .edu-item.current::before { background:var(--cyan); box-shadow:0 0 12px rgba(22,200,255,0.6); }
+    .edu-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem 1.6rem; transition:border-color 0.25s; }
+    .edu-card:hover { border-color:rgba(22,200,255,0.3); }
+    .edu-deg { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.3rem; }
+    .edu-inst { font-size:0.88rem; color:var(--cyan); margin-bottom:0.4rem; }
+    .edu-meta { display:flex; gap:1.5rem; flex-wrap:wrap; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted); }
+    .edu-score { color:var(--green); font-weight:600; }
+
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+    .contact-info h3 { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:700; margin-bottom:1rem; }
+    .contact-info h3 span { color:var(--cyan); }
+    .contact-info p { color:var(--muted); line-height:1.8; margin-bottom:2rem; font-weight:300; }
+    .c-info-item { display:flex; align-items:center; gap:1rem; padding:0.9rem 1.1rem; border-radius:10px; background:var(--card); border:1px solid var(--border); margin-bottom:0.8rem; text-decoration:none; color:var(--fg); transition:border-color 0.22s,background 0.22s; }
+    .c-info-item:hover { border-color:rgba(22,200,255,0.35); background:rgba(22,200,255,0.04); color:var(--cyan); }
+    .c-info-icon { width:36px; height:36px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1rem; background:rgba(22,200,255,0.1); border:1px solid rgba(22,200,255,0.2); }
+    .c-info-label { font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+    .c-info-val { font-size:0.85rem; font-weight:500; margin-top:0.1rem; }
+    .contact-form-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:2rem; }
+    .contact-form-card h3 { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:1.5rem; }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--cyan); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.5rem; }
+    .form-group input,.form-group textarea { width:100%; padding:0.75rem 1rem; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; color:var(--fg); font-family:'Outfit',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.22s; resize:vertical; }
+    .form-group input:focus,.form-group textarea:focus { border-color:rgba(22,200,255,0.4); background:rgba(22,200,255,0.03); }
+    .form-group textarea { min-height:110px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .btn-submit { width:100%; padding:0.85rem; background:var(--cyan); color:var(--bg); border:none; border-radius:8px; font-weight:600; font-size:0.95rem; cursor:pointer; transition:all 0.22s; font-family:'Outfit',sans-serif; }
+    .btn-submit:hover { background:#3dd5ff; transform:translateY(-2px); box-shadow:0 8px 24px rgba(22,200,255,0.3); }
+    .btn-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+    .form-success { display:none; text-align:center; padding:2.5rem 1rem; }
+    .form-error { display:none; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); border-radius:8px; padding:0.8rem 1rem; font-size:0.82rem; color:var(--red); margin-bottom:1rem; }
+
+    /* FOOTER */
+    footer { text-align:center; padding:2rem; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted); border-top:1px solid var(--border); position:relative; z-index:1; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @keyframes blink { 50%{opacity:0} }
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.55s ease,transform 0.55s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+
+    /* MOBILE */
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;}
+      .nav-links{display:none;}
+      .nav-hamburger{display:block;}
+      .nav-links.open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(8,12,20,0.97);padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);z-index:99;}
+      .about-grid,.skills-grid,.projects-grid,.ach-grid-outer,.contact-grid{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+      #hero{padding:6rem 1.5rem 3rem;}
+      .section-wrap{padding:5rem 0;}
+      .container{padding:0 1.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">gautam<span>.dev</span></a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="#about"><span class="num">01.</span>About</a></li>
+    <li><a href="#skills"><span class="num">02.</span>Skills</a></li>
+    <li><a href="#projects"><span class="num">03.</span>Projects</a></li>
+    <li><a href="#achievements"><span class="num">04.</span>Extracurricular</a></li>
+    <li><a href="#training"><span class="num">05.</span>Training</a></li>
+    <li><a href="#education"><span class="num">07.</span>Education</a></li>
+    <li><a href="#contact"><span class="num">08.</span>Contact</a></li>
+    <li><a href="Resume_GautamAgrawal.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">/resume</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span>Available for opportunities</div>
+    <h1 class="hero-name">Gautam<br/><span class="cyan">Agrawal.</span></h1>
+    <p class="hero-sub"><span class="prompt">&gt;</span> Software Engineer · DSA · Full Stack · Backend · Distributed Systems</p>
+    <p class="hero-desc">Computer Science student at Lovely Professional University with a strong hold on Data Structures &amp; Algorithms, Full Stack and Backend development, and Distributed Systems. Passionate about building scalable systems and solving complex problems.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-cyan">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">✉ Contact Me</a>
+      <a href="Resume_GautamAgrawal.pdf" download="Gautam_Agrawal_Resume.pdf" class="btn btn-ghost" style="color:var(--muted)">↓ Download Resume</a>
+    </div>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">01.</span> About Me</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a B.Tech Computer Science student at Lovely Professional University, driven by curiosity and a passion for building systems that <strong>scale</strong>.</p>
+        <p>My foundation is built on <strong>Data Structures, Algorithms, DBMS, Operating Systems, and Computer Networks</strong>. I love the intersection of theory and practice — from writing efficient algorithms to orchestrating distributed systems in the cloud.</p>
+        <p>Whether it's optimizing backend APIs, building full-stack applications, or training ML models, I approach every problem with precision and curiosity.</p>
+      </div>
+      <div class="reveal">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            <div class="terminal-title"><span>gautam@portfolio</span><span>~</span><span class="path">/about</span></div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span style="color:var(--fg)">cat profile.json</span></div>
+            <div style="margin-top:0.5rem">
+              <div style="color:var(--fg)">{</div>
+              <div style="padding-left:1.2rem"><span class="t-key">"name"</span><span style="color:var(--fg)">: </span><span class="t-val">"Gautam Agrawal"</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:1.2rem"><span class="t-key">"role"</span><span style="color:var(--fg)">: </span><span class="t-val">"Software Engineer"</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:1.2rem"><span class="t-key">"university"</span><span style="color:var(--fg)">: </span><span class="t-val">"LPU, Punjab"</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:1.2rem"><span class="t-key">"cgpa"</span><span style="color:var(--fg)">: </span><span class="t-num">8.55</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:1.2rem"><span class="t-key">"interests"</span><span style="color:var(--fg)">: [</span></div>
+              <div style="padding-left:2.4rem"><span class="t-val">"Backend Architecture"</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:2.4rem"><span class="t-val">"Cloud Computing"</span><span style="color:var(--fg)">,</span></div>
+              <div style="padding-left:2.4rem"><span class="t-val">"Distributed Systems"</span></div>
+              <div style="padding-left:1.2rem"><span style="color:var(--fg)">]</span></div>
+              <div style="color:var(--fg)">}</div>
+            </div>
+            <div style="margin-top:0.6rem"><span class="t-prompt">$</span> <span class="t-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">02.</span> Technical Arsenal</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(22,200,255,0.12);border:1px solid rgba(22,200,255,0.25)">💻</div>
+          <span class="skill-cat" style="color:var(--cyan)">Programming Languages</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Java</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">C++</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">JavaScript</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">TypeScript</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Python</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(155,107,250,0.12);border:1px solid rgba(155,107,250,0.25)">🖥️</div>
+          <span class="skill-cat" style="color:var(--purple)">Core Computer Science</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">DSA</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">OOPs</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">DBMS</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Computer Networks</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">OS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(52,211,153,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25)">⚙️</div>
+          <span class="skill-cat" style="color:var(--green)">Backend &amp; Systems</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Node.js</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Express.js</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">FastAPI</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">REST APIs</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">WebSockets</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Real-time Systems</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(155,107,250,0.12);border:1px solid rgba(155,107,250,0.25)">🎨</div>
+          <span class="skill-cat" style="color:var(--purple)">Frontend</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">React.js</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Next.js</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">HTML</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">CSS</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(251,191,36,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.25)">☁️</div>
+          <span class="skill-cat" style="color:var(--amber)">Cloud &amp; DevOps</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">AWS</span>
+          <span class="stag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">Docker</span>
+          <span class="stag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">Kubernetes</span>
+          <span class="stag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(22,200,255,0.12);border:1px solid rgba(22,200,255,0.25)">🗄️</div>
+          <span class="skill-cat" style="color:var(--cyan)">Databases</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">MySQL</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">MongoDB</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(155,107,250,0.12);border:1px solid rgba(155,107,250,0.25)">🔧</div>
+          <span class="skill-cat" style="color:var(--purple)">Tools &amp; Version Control</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Git</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">GitHub</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Postman</span>
+          <span class="stag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(22,200,255,0.12);border:1px solid rgba(22,200,255,0.25)">🧠</div>
+          <span class="skill-cat" style="color:var(--cyan)">Concepts</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">System Design</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Microservices</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">API Development</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Authentication</span>
+          <span class="stag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">JWT</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" onmouseenter="this.style.borderColor='rgba(52,211,153,0.35)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div class="skill-card-head">
+          <div class="skill-icon" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.25)">🤝</div>
+          <span class="skill-cat" style="color:var(--green)">Soft Skills</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Problem-Solving</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Team Player</span>
+          <span class="stag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Adaptability</span>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">03.</span> Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.35)';this.style.boxShadow='0 20px 50px rgba(22,200,255,0.1)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+        <div class="project-header">
+          <div>
+            <div class="project-period">Jan 2026 – Feb 2026</div>
+            <div class="project-title">LetsConnect</div>
+            <div class="project-subtitle" style="color:var(--cyan)">WebRTC Video Conferencing System</div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/GautamAgrawal1/lets-connect" target="_blank" class="project-link">GH</a>
+          </div>
+        </div>
+        <p class="project-desc">Real-time video conferencing platform with multi-participant rooms, audio/video calls, chat, and screen sharing. Custom signaling server for SDP/ICE exchange, JWT auth managing 50+ accounts.</p>
+        <div class="project-stack">
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">React.js</span>
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Node.js</span>
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">MongoDB</span>
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">WebRTC</span>
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">Socket.IO</span>
+          <span class="ptag" style="color:var(--cyan);background:rgba(22,200,255,0.08);border-color:rgba(22,200,255,0.2)">JWT</span>
+        </div>
+      </div>
+      <div class="project-card reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.35)';this.style.boxShadow='0 20px 50px rgba(155,107,250,0.1)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent)"></div>
+        <div class="project-header">
+          <div>
+            <div class="project-period">Nov 2025 – Dec 2025</div>
+            <div class="project-title">TradeX</div>
+            <div class="project-subtitle" style="color:var(--purple)">Trading Engine &amp; Portfolio Management</div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/GautamAgrawal1/TRADEX" target="_blank" class="project-link">GH</a>
+          </div>
+        </div>
+        <p class="project-desc">Modular trading platform with 4 core modules — Orders, Holdings, Positions, Portfolio Summary. Real-time P&amp;L calculations and interactive watchlist for 12+ instruments with Chart.js.</p>
+        <div class="project-stack">
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">React.js</span>
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Node.js</span>
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Express.js</span>
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">MongoDB</span>
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">Chart.js</span>
+          <span class="ptag" style="color:var(--purple);background:rgba(155,107,250,0.08);border-color:rgba(155,107,250,0.2)">MUI</span>
+        </div>
+      </div>
+      <div class="project-card reveal" onmouseenter="this.style.borderColor='rgba(52,211,153,0.35)';this.style.boxShadow='0 20px 50px rgba(52,211,153,0.08)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent)"></div>
+        <div class="project-header">
+          <div>
+            <div class="project-period">Sep 2025 – Nov 2025</div>
+            <div class="project-title">Smart Circular Economy AI</div>
+            <div class="project-subtitle" style="color:var(--green)">AI Platform for E-Waste Management</div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/GautamAgrawal1/smart-circular-ai-backend" target="_blank" class="project-link">GH</a>
+          </div>
+        </div>
+        <p class="project-desc">AI platform classifying device conditions via computer vision, predicting remaining life &amp; resale value using 3 ML models. Location-aware e-waste facility recommendations via Leaflet.js.</p>
+        <div class="project-stack">
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">FastAPI</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">PyTorch</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">OpenCV</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Scikit-learn</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">React</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Leaflet.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRACURRICULAR + CERTS -->
+<section id="achievements">
+  <div class="container section-wrap">
+    <div class="ach-grid-outer">
+      <div>
+        <h2 class="ach-col-title reveal"><span class="num">04.</span> Extracurricular Activities</h2>
+        <div class="ach-item reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="ach-ic" style="background:rgba(22,200,255,0.1);border:1px solid rgba(22,200,255,0.25)">💻</div>
+          <div>
+            <div class="ach-title">LeetCode Problem Solver</div>
+            <div class="ach-text">Solved 450+ LeetCode problems, maintained a 70+ day streak and ranked 1700 globally in contests. <a href="https://leetcode.com/u/gautamagrawal231/" target="_blank" style="color:var(--cyan);text-decoration:none">View Profile →</a></div>
+          </div>
+        </div>
+        <div class="ach-item reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="ach-ic" style="background:rgba(155,107,250,0.1);border:1px solid rgba(155,107,250,0.25)">🗄️</div>
+          <div>
+            <div class="ach-title">LeetCode SQL50 Badge</div>
+            <div class="ach-text">Earned the LeetCode SQL50 badge for completing the 50 Days of SQL challenge — demonstrating strong database querying skills.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="ach-col-title reveal"><span class="num">06.</span> Certificates</h2>
+        <div class="cert-item reveal" onmouseenter="this.style.borderColor='rgba(22,200,255,0.3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="cert-ic" style="background:rgba(22,200,255,0.1);border:1px solid rgba(22,200,255,0.25)">🛡️</div>
+          <div class="cert-info"><div class="cert-title">Privacy and Security in Online Social Media</div><div class="cert-issuer" style="color:var(--cyan)">NPTEL</div></div>
+          <div class="cert-date">May 2025</div><a href="https://drive.google.com/file/d/1tGrjIE4oD0_OxaeIR_zfuByUEOZejs6j/view" target="_blank" class="project-link" style="font-size:0.7rem;padding:0.25rem 0.55rem;white-space:nowrap">↗</a>
+        </div>
+        <div class="cert-item reveal" onmouseenter="this.style.borderColor='rgba(155,107,250,0.3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="cert-ic" style="background:rgba(155,107,250,0.1);border:1px solid rgba(155,107,250,0.25)">🌐</div>
+          <div class="cert-info"><div class="cert-title">The Bits and Bytes of Computer Networking</div><div class="cert-issuer" style="color:var(--purple)">Google</div></div>
+          <div class="cert-date">Nov 2024</div><a href="https://drive.google.com/file/d/1H7oYvz1zOTSxXtczwDXpDy_8JN6HHdPk/view" target="_blank" class="project-link" style="font-size:0.7rem;padding:0.25rem 0.55rem;white-space:nowrap">↗</a>
+        </div>
+        <div class="cert-item reveal" onmouseenter="this.style.borderColor='rgba(251,191,36,0.3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="cert-ic" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25)">🖥️</div>
+          <div class="cert-info"><div class="cert-title">Introduction to Hardware and Operating Systems</div><div class="cert-issuer" style="color:var(--amber)">IBM</div></div>
+          <div class="cert-date">Sep 2024</div><a href="https://drive.google.com/file/d/10WffPaBFbDcwesG4TgA1lxNPKwqgmYGG/view" target="_blank" class="project-link" style="font-size:0.7rem;padding:0.25rem 0.55rem;white-space:nowrap">↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">05.</span> Training</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:1.4rem">
+
+      <div class="project-card reveal" onmouseenter="this.style.borderColor='rgba(251,191,36,0.35)';this.style.boxShadow='0 20px 50px rgba(251,191,36,0.08)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent)"></div>
+        <div class="project-header">
+          <div>
+            <div class="project-period">Sep 2025 – Jan 2026</div>
+            <div class="project-title">AWS Architecture Foundation Course</div>
+            <div class="project-subtitle" style="color:var(--amber)">AWS Academy</div>
+          </div>
+          <div class="project-links">
+            <a href="https://www.credly.com/badges/e8a64767-4881-4fec-b50f-8c8c628a78d7/public_url" target="_blank" class="project-link">Certificate ↗</a>
+          </div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem">
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">›</span>Learned core AWS services including EC2, S3, VPC, IAM, and RDS for building cloud-based solutions</li>
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">›</span>Understood cloud architecture principles like scalability, high availability, and fault tolerance</li>
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">›</span>Practised deploying and managing cloud infrastructure following AWS best practices</li>
+        </ul>
+        <div class="project-stack">
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">AWS</span>
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">EC2</span>
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">S3</span>
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">VPC</span>
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">IAM</span>
+          <span class="ptag" style="color:var(--amber);background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)">RDS</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" onmouseenter="this.style.borderColor='rgba(52,211,153,0.35)';this.style.boxShadow='0 20px 50px rgba(52,211,153,0.08)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent)"></div>
+        <div class="project-header">
+          <div>
+            <div class="project-period">June 2025 – July 2025</div>
+            <div class="project-title">Data Structures &amp; Algorithms</div>
+            <div class="project-subtitle" style="color:var(--green)">byteXL — Summer Training</div>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1dx48Y-Ow5YZmLw_rkjB3Td83EHUFmN17/view" target="_blank" class="project-link">Certificate ↗</a>
+          </div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem">
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Strengthened problem-solving skills by implementing core Data Structures and Algorithms concepts</li>
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Solved advanced DSA problems covering arrays, recursion, trees, graphs, dynamic programming, greedy algorithms</li>
+          <li class="project-desc" style="margin:0;padding-left:1rem;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Achieved <strong style="color:var(--green)">A+ grade</strong> by demonstrating strong programming and analytical skills</li>
+        </ul>
+        <div class="project-stack">
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">DSA</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Trees</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Graphs</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Dynamic Programming</span>
+          <span class="ptag" style="color:var(--green);background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2)">Recursion</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">07.</span> Education</h2>
+    <div style="max-width:700px">
+      <div class="edu-timeline">
+        <div class="edu-item current reveal">
+          <div class="edu-card">
+            <div class="edu-deg">Bachelor of Technology in Computer Science and Engineering</div>
+            <div class="edu-inst">Lovely Professional University</div>
+            <div class="edu-meta">
+              <span>📍 Phagwara, Punjab</span>
+              <span>📅 Aug 2023 – Present</span>
+              <span class="edu-score">CGPA: 8.55</span>
+            </div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-card">
+            <div class="edu-deg">Intermediate (Class XII)</div>
+            <div class="edu-inst">Seth Mr. Jaipuria School Banaras</div>
+            <div class="edu-meta">
+              <span>📍 Varanasi, Uttar Pradesh</span>
+              <span>📅 Apr 2021 – Mar 2022</span>
+              <span class="edu-score">89%</span>
+            </div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-card">
+            <div class="edu-deg">Secondary Education (Class X)</div>
+            <div class="edu-inst">Seth Mr. Jaipuria School Banaras</div>
+            <div class="edu-meta">
+              <span>📍 Varanasi, Uttar Pradesh</span>
+              <span>📅 Apr 2019 – Mar 2020</span>
+              <span class="edu-score">94.8%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container section-wrap">
+    <h2 class="section-title reveal"><span class="num">08.</span> Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Let's Build Something <span>Together.</span></h3>
+        <p>Open to internships, full-time roles, and interesting project collaborations. Whether you have a question or just want to say hi — my inbox is always open!</p>
+        <a href="#" id="emailLink" class="c-info-item">
+          <div class="c-info-icon">✉</div>
+          <div><div class="c-info-label">Email</div><div class="c-info-val"><span id="emailDisplay"></span></div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/gautamagr/" target="_blank" class="c-info-item">
+          <div class="c-info-icon">in</div>
+          <div><div class="c-info-label">LinkedIn</div><div class="c-info-val">linkedin.com/in/gautamagr</div></div>
+        </a>
+        <a href="https://github.com/GautamAgrawal1" target="_blank" class="c-info-item">
+          <div class="c-info-icon">⌥</div>
+          <div><div class="c-info-label">GitHub</div><div class="c-info-val">github.com/GautamAgrawal1</div></div>
+        </a>
+        <a href="https://leetcode.com/u/gautamagrawal231/" target="_blank" class="c-info-item">
+          <div class="c-info-icon">🧩</div>
+          <div><div class="c-info-label">LeetCode</div><div class="c-info-val">450+ problems · Rank #1700</div></div>
+        </a>
+      </div>
+      <div class="contact-form-card reveal">
+        <h3>Send a Message</h3>
+        <div id="formSuccess" class="form-success">
+          <div style="font-size:2.5rem;margin-bottom:0.8rem">✅</div>
+          <div style="font-size:1.05rem;color:var(--green);font-weight:600">Message sent!</div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">I'll get back to you soon.</div>
+        </div>
+        <div id="formError" class="form-error">
+          ⚠ Something went wrong. Please email me directly at <a href="#" id="errorEmailLink"><span id="errorEmailDisplay"></span></a>
+        </div>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input id="fname" type="text" placeholder="Your name" required/>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input id="femail" type="email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input id="fsubject" type="text" placeholder="Internship / Collaboration / Just saying hi"/>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="fmessage" placeholder="Tell me about the opportunity or project..."></textarea>
+          </div>
+          <button id="submitBtn" type="submit" class="btn-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--cyan)">// </span>Designed &amp; Built by Gautam Agrawal · 2026
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () =>
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30)
+  );
+
+  // Hamburger menu
+  const ham = document.getElementById('hamburger');
+  const navlinks = document.getElementById('navlinks');
+  ham.addEventListener('click', () => {
+    navlinks.classList.toggle('open');
+    ham.textContent = navlinks.classList.contains('open') ? '✕' : '☰';
+  });
+  navlinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => { navlinks.classList.remove('open'); ham.textContent = '☰'; })
+  );
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // EmailJS — keys active
+  emailjs.init("QESrneLvpgTdCJO-b");
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    document.getElementById('formError').style.display = 'none';
+
+    try {
+      await emailjs.send("service_6kwg3kc", "template_kioiewm", {
+        name:    document.getElementById('fname').value,
+        email:   document.getElementById('femail').value,
+        subject: document.getElementById('fsubject').value,
+        message: document.getElementById('fmessage').value,
+      });
+      this.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } catch(err) {
+      document.getElementById('formError').style.display = 'block';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  });
+
+
+
+  // Build email at runtime — Cloudflare cannot obfuscate what isn't in the HTML
+  (function() {
+    var e = 'gautamagrawal231' + '@' + 'gmail.com';
+    var link = document.getElementById('emailLink');
+    if (link) link.href = 'mailto:' + e;
+    var display = document.getElementById('emailDisplay');
+    if (display) display.textContent = e;
+    var errLink = document.getElementById('errorEmailLink');
+    if (errLink) errLink.href = 'mailto:' + e;
+    var errDisplay = document.getElementById('errorEmailDisplay');
+    if (errDisplay) errDisplay.textContent = e;
+  })();
+</script>
+</body>
+</html>
